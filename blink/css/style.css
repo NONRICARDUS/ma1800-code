@@ -1,0 +1,53 @@
+body {
+  background: #0b0d14;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+a {
+  color: grey;
+  text-decoration: none;
+  font-family: monospace;
+  font-size: 15px;
+}
+
+#line2,
+#line3,
+#senses {
+  display: none;
+}
+
+#line2:target,
+#line3:target {
+  display: block;
+}
+
+#senses:target {
+  display: flex;
+  gap: 40px;
+}
+
+body:has(:target) #line1 {
+  display: none;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.2;
+  }
+}
+
+#line1 {
+  animation-name: pulse;
+  animation-duration: 5s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
