@@ -10,7 +10,11 @@ a {
   color: grey;
   text-decoration: none;
   font-family: monospace;
-  font-size: 15px;
+  font-size: 13px;
+  transition: color 0.5s;
+}
+a:hover {
+  color: whitesmoke;
 }
 
 #line2,
@@ -19,29 +23,29 @@ a {
   display: none;
 }
 
-#line2:target,
-#line3:target {
-  display: block;
-}
-
-#senses:target {
-  display: flex;
-  gap: 40px;
-}
-
 body:has(:target) #line1 {
   display: none;
 }
 
 @keyframes pulse {
   0% {
-    opacity: 0.2;
+    opacity: 0.1;
   }
   50% {
-    opacity: 1;
+    opacity: 0.5;
   }
   100% {
-    opacity: 0.2;
+    opacity: 0.1;
+  }
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }
 
@@ -50,4 +54,40 @@ body:has(:target) #line1 {
   animation-duration: 5s;
   animation-iteration-count: infinite;
   animation-timing-function: ease-in-out;
+}
+
+#line2:target {
+  display: block;
+  animation-name: fadein;
+  animation-duration: 4s;
+  animation-timing-function: ease;
+}
+
+#line3:target {
+  display: block;
+  animation-name: fadein;
+  animation-duration: 4s;
+  animation-timing-function: ease;
+}
+
+#line1:hover {
+  animation-name: none;
+  opacity: 1;
+}
+
+#line1:hover a {
+  color: whitesmoke;
+}
+
+#senses:target {
+  display: flex;
+  gap: 40px;
+  animation-name: fadein;
+  animation-duration: 2s;
+  animation-timing-function: ease;
+}
+
+#senses a {
+  font-size: 16px;
+  letter-spacing: 4px;
 }
