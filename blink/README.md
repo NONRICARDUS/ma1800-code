@@ -9,8 +9,6 @@ Built with HTML and CSS
 
 ## Progress log
 
-### 27th November 2026
-
 Built the intro page, and worked on the background, and the positioning, pulsing animation on the opening text.
 Had some issues with the text not showing. The link was missing its closing tag, so the browser read it as part of the tag. Found the error with DevTools.
 Also had another issue with the texts not showing (lines 2 and 3). The divs were nested inside each other, so line 1 was the only one recognised. Fixed it by closing each div separately.
