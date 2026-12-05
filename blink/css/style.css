@@ -1,5 +1,8 @@
+/* SHARED BETWEEN PAGES */
+
 body {
   background: #0b0d14;
+  margin: 0;
 }
 
 a {
@@ -9,40 +12,28 @@ a {
   font-size: 13px;
   transition: color 0.5s;
 }
+
 a:hover {
   color: whitesmoke;
+}
+
+/* INTRO */
+
+body:has(:target) #line1 {
+  display: none;
+}
+
+.intro {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
 }
 
 #line2,
 #line3,
 #senses {
   display: none;
-}
-
-body:has(:target) #line1 {
-  display: none;
-}
-
-@keyframes pulse {
-  0% {
-    opacity: 0.1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-  100% {
-    opacity: 0.1;
-  }
-}
-
-@keyframes fadein {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
 }
 
 #line1 {
@@ -88,29 +79,7 @@ body:has(:target) #line1 {
   letter-spacing: 4px;
 }
 
-body {
-  margin: 0;
-}
-
-.collage {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
-  width: 100vw;
-  height: 100vh;
-}
-
-.collage a {
-  display: block;
-  height: 100%;
-}
-
-.collage img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+/* ANIMATIONS */
 
 @keyframes vanish {
   from {
@@ -122,21 +91,6 @@ body {
   }
 }
 
-.collage a {
-  animation-name: vanish;
-  animation-duration: 2s;
-  animation-fill-mode: forwards;
-}
-
-#p1 {
-  animation-delay: 3s;
-}
-#p2 {
-  animation-delay: 5s;
-}
-#p3 {
-  animation-delay: 7s;
-}
 @keyframes drift {
   0% {
     opacity: 0;
@@ -160,6 +114,45 @@ body {
   }
 }
 
+@keyframes pulse {
+  0% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0.1;
+  }
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes linger {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* HESITATE LINES */
+
 .hesitate {
   position: fixed;
   top: 50%;
@@ -173,18 +166,74 @@ body {
 }
 
 .h1 {
-  animation-delay: 12s;
+  animation-delay: 9s;
 }
 .h2 {
-  animation-delay: 15s;
+  animation-delay: 12s;
 }
 .h3 {
-  animation-delay: 18s;
+  animation-delay: 15s;
 }
 
-.intro {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
+/* SIGHT PAGES */
+
+.collage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  width: 100vw;
+  height: 100vh;
 }
+
+.collage a {
+  display: block;
+  height: 100%;
+  animation-name: vanish;
+  animation-duration: 2s;
+  animation-fill-mode: forwards;
+}
+
+.collage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.single img {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  animation-name: vanish;
+  animation-duration: 3s;
+  animation-delay: 8s;
+  animation-fill-mode: forwards;
+}
+
+.ending {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  color: whitesmoke;
+  font-family: monospace;
+  animation-name: linger;
+  animation-duration: 9s;
+  animation-delay: 2s;
+  animation-fill-mode: both;
+}
+
+#p1 {
+  animation-delay: 3s;
+}
+#p2 {
+  animation-delay: 5s;
+}
+#p3 {
+  animation-delay: 7s;
+}
+
+/* SOUND PAGES */
+/* TOUCH PAGES */
