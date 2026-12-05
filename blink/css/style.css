@@ -128,13 +128,13 @@ body {
   animation-fill-mode: forwards;
 }
 
-#cross {
+#p1 {
   animation-delay: 3s;
 }
-#bridge {
+#p2 {
   animation-delay: 5s;
 }
-#road {
+#p3 {
   animation-delay: 7s;
 }
 @keyframes drift {
