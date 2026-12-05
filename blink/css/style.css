@@ -151,6 +151,24 @@ body:has(:target) #line1 {
   }
 }
 
+@keyframes shake {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(2px, -2px);
+  }
+  50% {
+    transform: translate(-2px, 2px);
+  }
+  75% {
+    transform: translate(2px, 2px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
 /* HESITATE LINES */
 
 .hesitate {
@@ -236,4 +254,29 @@ body:has(:target) #line1 {
 }
 
 /* SOUND PAGES */
+
 /* TOUCH PAGES */
+
+.touch {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.shudder {
+  display: inline-block;
+  font-size: 32px;
+  letter-spacing: 6px;
+  animation-name: vanish;
+  animation-duration: 2s;
+  animation-delay: 0s;
+  animation-fill-mode: forwards;
+}
+
+.shudder:hover {
+  animation-name: shake;
+  animation-duration: 0.15s;
+  animation-iteration-count: infinite;
+  color: whitesmoke;
+}
