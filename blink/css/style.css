@@ -255,6 +255,36 @@ body:has(:target) #line1 {
 
 /* SOUND PAGES */
 
+.listen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  justify-items: center;
+  min-height: 100vh;
+}
+
+.listen div {
+  text-align: center;
+  animation-name: vanish;
+  animation-duration: 3s;
+  animation-fill-mode: forwards;
+}
+
+.listen p {
+  color: grey;
+  font-family: monospace;
+}
+
+.listen audio {
+  width: 160px;
+  opacity: 0.4;
+  transition: opacity 0.5s;
+}
+
+.listen audio:hover {
+  opacity: 1;
+}
+
 /* TOUCH PAGES */
 
 .touch {
