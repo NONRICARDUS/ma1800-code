@@ -19,10 +19,12 @@ a:hover {
 
 /* INTRO */
 
+/* hides line one once it has been clicked */
 body:has(:target) #line1 {
   display: none;
 }
 
+/* centres everything on the intro page. moved this out of body because it was squashing the photo grid on the sight pages */
 .intro {
   display: flex;
   justify-content: center;
@@ -36,6 +38,7 @@ body:has(:target) #line1 {
   display: none;
 }
 
+/* the pulse effect on line 1 text */
 #line1 {
   animation-name: pulse;
   animation-duration: 5s;
@@ -43,6 +46,7 @@ body:has(:target) #line1 {
   animation-timing-function: ease-in-out;
 }
 
+/* fades line 2 in when line 1 is off screen, making line 2 the new target */
 #line2:target {
   display: block;
   animation-name: fadein;
@@ -66,6 +70,7 @@ body:has(:target) #line1 {
   color: whitesmoke;
 }
 
+/* shows senses after line 3 is clicked on, with all 3 senses side by side */
 #senses:target {
   display: flex;
   gap: 40px;
@@ -81,6 +86,7 @@ body:has(:target) #line1 {
 
 /* ANIMATIONS */
 
+/* fades out objects on the page slowly and permanently, and makes them unclickable once gone */
 @keyframes vanish {
   from {
     opacity: 1;
@@ -91,6 +97,7 @@ body:has(:target) #line1 {
   }
 }
 
+/* controls the hesitate lines, using points to determine when objects are visible and clickable. first version had the opacity values flipped so all 3 showed at once  */
 @keyframes drift {
   0% {
     opacity: 0;
@@ -114,6 +121,7 @@ body:has(:target) #line1 {
   }
 }
 
+/* controls the pulse effect, the different opacity allows the text to fade in and out */
 @keyframes pulse {
   0% {
     opacity: 0.1;
@@ -126,6 +134,7 @@ body:has(:target) #line1 {
   }
 }
 
+/* allows the text to fade in to the page, the opacity goes from the lowest to the highest to show the effect */
 @keyframes fadein {
   from {
     opacity: 0;
@@ -136,6 +145,7 @@ body:has(:target) #line1 {
   }
 }
 
+/* used by sight 5, it fades the text in, keeps it on for a while, then fades it out with the sight 5 image */
 @keyframes linger {
   0% {
     opacity: 0;
@@ -151,6 +161,7 @@ body:has(:target) #line1 {
   }
 }
 
+/* the shudder effect, it moves the word's position quickly in tiny amounts */
 @keyframes shake {
   0% {
     transform: translate(0, 0);
@@ -171,6 +182,7 @@ body:has(:target) #line1 {
 
 /* HESITATE LINES */
 
+/* the 'menu'. Keeps the 3 options cycling in the centre of the screen, one at a time, infinitely, after a viewer hesitates to click on something before the animations fade out. made it rotate so where you end up depends on when you click */
 .hesitate {
   position: fixed;
   top: 50%;
@@ -183,6 +195,7 @@ body:has(:target) #line1 {
   animation-fill-mode: both;
 }
 
+/* h1 is the 1st option on the menu, h2 is the next, and h3 is the final one. each starts at a different time so they take turns */
 .h1 {
   animation-delay: 9s;
 }
@@ -195,6 +208,7 @@ body:has(:target) #line1 {
 
 /* SIGHT PAGES */
 
+/* used for images, to let them share space on the page in 3 columns that fill the whole screen */
 .collage {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -203,12 +217,18 @@ body:has(:target) #line1 {
   height: 100vh;
 }
 
+/* spreads the link to all parts of the image, and makes every photo fade out */
 .collage a {
   display: block;
   height: 100%;
   animation-name: vanish;
   animation-duration: 2s;
   animation-fill-mode: forwards;
+}
+
+/* pauses a photo's fade while hovering. added so the viewer can hold onto one memory, making it less like watching a video */
+.collage a:hover {
+  animation-play-state: paused;
 }
 
 .collage img {
@@ -218,6 +238,7 @@ body:has(:target) #line1 {
   object-fit: cover;
 }
 
+/* makes sight5's photo fill the screen and then vanish */
 .single img {
   display: block;
   width: 100vw;
@@ -225,10 +246,11 @@ body:has(:target) #line1 {
   object-fit: cover;
   animation-name: vanish;
   animation-duration: 3s;
-  animation-delay: 8s;
+  animation-delay: 6s;
   animation-fill-mode: forwards;
 }
 
+/* places the ending line in the middle of sight 5's photo, fades it in, then fades it out with the photo */
 .ending {
   position: fixed;
   top: 50%;
@@ -238,11 +260,12 @@ body:has(:target) #line1 {
   color: whitesmoke;
   font-family: monospace;
   animation-name: linger;
-  animation-duration: 9s;
+  animation-duration: 6s;
   animation-delay: 2s;
   animation-fill-mode: both;
 }
 
+/* set when the fade animation starts for each photo, so they go one by one. the real link (p3) is in a different column on each page so viewers can't predict it */
 #p1 {
   animation-delay: 3s;
 }
@@ -255,6 +278,7 @@ body:has(:target) #line1 {
 
 /* SOUND PAGES */
 
+/* the audio version of collage. it positions the audio in columns on the page. the viewer starts each sound themselves so they overlap, and the sound keeps playing after its box fades */
 .listen {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -275,6 +299,7 @@ body:has(:target) #line1 {
   font-family: monospace;
 }
 
+/* controls the audio player layout, opacity, and transition */
 .listen audio {
   width: 160px;
   opacity: 0.4;
@@ -300,13 +325,15 @@ body:has(:target) #line1 {
   letter-spacing: 6px;
   animation-name: vanish;
   animation-duration: 2s;
-  animation-delay: 0s;
+  animation-delay: 6s;
   animation-fill-mode: forwards;
 }
 
+/* makes the word shudder when hovered with the cursor. delay set to 0s here because it was inheriting the fade delay, so the shake never started */
 .shudder:hover {
   animation-name: shake;
   animation-duration: 0.15s;
+  animation-delay: 0s;
   animation-iteration-count: infinite;
   color: whitesmoke;
 }
@@ -315,6 +342,7 @@ body:has(:target) #line1 {
   display: block;
 }
 
+/* makes the image go grey and cold on hover. moving the cursor off the image slowly brings the colour back. no timed fade on the touch pages, so they react to the cursor instead of a timer */
 .cold img {
   display: block;
   width: 100vw;
@@ -331,6 +359,7 @@ body:has(:target) #line1 {
   display: block;
 }
 
+/* the mist effect, similar to the cold on hover. the image starts blurry, hovering slowly clears the mist, moving off the image lets it mist back over */
 .glass img {
   display: block;
   width: 100vw;

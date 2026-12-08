@@ -7,32 +7,34 @@
     <title>Blink</title>
   </head>
   <body>
+    <!-- sound fragments: the viewer starts each sound so they overlap -->
     <div class="listen">
-      <div id="p1"
-      <p> word one</p>
-      <audio controls loop>
-        <source src="clock.mp3 from assests" type="audio/mpeg" />
-      </audio>
-    </div>
-
-
-    <div id="p2"
-      <p> word two</p>
-      <audio controls loop>
-        <source src="rain.mp3 from assests" type="audio/mpeg" />
-      </audio>
-    </div>
-
-    <div id="p3"
-      <a href="touch1.html">word three</a>
-      <audio controls loop>
-        <source src="voices.mp3 from assests" type="audio/mpeg" />
-      </audio>
-    </div>
+      <div id="p1">
+        <p></p>
+        <audio controls loop>
+          <source src="Assets/sound/clocks.mp3" type="audio/mpeg" />
+        </audio>
       </div>
 
-    <a class="hesitate h1" href="sound1.html">sound</a>
-    <a class="hesitate h2" href="touch1.html">touch</a>
-    <a class="hesitate h3" href="sight3.html">sight</a>
+      <div id="p2">
+        <p></p>
+        <audio controls loop>
+          <source src="Assets/sound/rain-on-window.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+
+      <!-- real link to touch1: fades last -->
+      <div id="p3">
+        <a href="touch1.html"></a>
+        <audio controls loop>
+          <source src="Assets/sound/night-traffic.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+    </div>
+
+    <!-- the menu: options that take turns once the sounds have faded -->
+    <a class="hesitate h1" href="sight2.html">sight</a>
+    <a class="hesitate h2" href="touch3.html">touch</a>
+    <a class="hesitate h3" href="sight4.html">sight</a>
   </body>
 </html>
