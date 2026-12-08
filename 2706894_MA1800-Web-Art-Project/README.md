@@ -1,6 +1,6 @@
 # Blink
 
-**Live site:** https://nonricardus.github.io/ma1800-code/blink/
+**Live site:** https://nonricardus.github.io/ma1800-code/2706894_MA1800-Web-Art-Project
 
 ## About Blink
 
